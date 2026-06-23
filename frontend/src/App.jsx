@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { 
-  Phone, MessageSquare, Shield, HelpCircle, User, 
-  Terminal, Database, Play, AlertCircle, RefreshCw, 
-  Settings, Award, BookOpen, Volume2, VolumeX, Copy, Check
+import {
+  Phone, MessageSquare, Shield, HelpCircle, User,
+  Terminal, Database, Play, AlertCircle, RefreshCw,
+  Settings, Award, BookOpen, Copy, Check,
+  Sun, Moon
 } from 'lucide-react';
 
 const API_BASE = 'http://localhost:5000/api';
@@ -11,7 +12,7 @@ const API_BASE = 'http://localhost:5000/api';
 export default function App() {
   const [activeTab, setActiveTab] = useState('landing');
   const [auth, setAuth] = useState(null);
-  
+
   // Dashboard Analytics
   const [analytics, setAnalytics] = useState({
     totalCalls: 0,
@@ -47,11 +48,17 @@ export default function App() {
   const [callRequestStatus, setCallRequestStatus] = useState(null);
   const [currentCallId, setCurrentCallId] = useState(null);
 
-  // Browser Voice Assistant State Simulation
-  const [voiceState, setVoiceState] = useState('Not Connected');
-  const [voiceDuration, setVoiceDuration] = useState(0);
-  const [voiceMuted, setVoiceMuted] = useState(false);
-  const [voiceMessages, setVoiceMessages] = useState([]);
+  // Theme State
+  const [theme, setTheme] = useState(localStorage.getItem('theme') || 'dark');
+
+  useEffect(() => {
+    if (theme === 'light') {
+      document.body.classList.add('light-theme');
+    } else {
+      document.body.classList.remove('light-theme');
+    }
+    localStorage.setItem('theme', theme);
+  }, [theme]);
 
   // Auth Inputs
   const [loginForm, setLoginForm] = useState({ email: '', password: '' });
@@ -62,9 +69,8 @@ export default function App() {
   const [knowledgeList, setKnowledgeList] = useState([]);
   const [knowledgeStatus, setKnowledgeStatus] = useState(null);
 
-  // Fetch initial analytics if logged in
   useEffect(() => {
-    if (auth && auth.role === 'admin') {
+    if (auth && auth.user?.role === 'admin') {
       fetchAnalytics();
       fetchCalls();
       fetchConversations();
@@ -153,7 +159,7 @@ export default function App() {
 
     const userText = chatInput;
     setChatInput('');
-    
+
     // Optimistic local add
     setMessages(prev => [...prev, { role: 'user', content: userText }]);
 
@@ -164,7 +170,7 @@ export default function App() {
         userLevel: chatUserLevel
       });
       setMessages(prev => [
-        ...prev, 
+        ...prev,
         res.data.assistantMessage
       ]);
     } catch (err) {
@@ -195,25 +201,6 @@ export default function App() {
       setCurrentCallId(res.data.callId);
     } catch (err) {
       setCallRequestStatus({ type: 'error', text: err.response?.data?.error || 'Call request failed' });
-    }
-  };
-
-  // Browser Voice assistant Simulation
-  const toggleVoiceAssistant = () => {
-    if (voiceState === 'Not Connected') {
-      setVoiceState('Connecting');
-      setVoiceMessages([{ role: 'system', content: 'Connecting to CodeMentor Agent...' }]);
-      
-      setTimeout(() => {
-        setVoiceState('Listening');
-        setVoiceMessages(prev => [
-          ...prev,
-          { role: 'assistant', content: 'Hello, I am CodeMentor, an AI coding-support assistant. This call may be transcribed for quality. What would you like help with today?' }
-        ]);
-      }, 1500);
-    } else {
-      setVoiceState('Not Connected');
-      setVoiceMessages([]);
     }
   };
 
@@ -248,15 +235,14 @@ export default function App() {
           <div style={{ background: 'var(--accent)', padding: '0.5rem', borderRadius: '8px' }}>
             <Terminal size={20} />
           </div>
-          <span style={{ fontWeight: 'bold', fontSize: '1.25rem' }}>CodeMentor <span className="gradient-text">AI</span></span>
+          <span style={{ fontWeight: 'bold', fontSize: '1.25rem' }}>VirtualMentor <span className="gradient-text">AI</span></span>
         </div>
         <nav style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
           <button style={{ background: 'none', border: 'none', color: activeTab === 'chatbot' ? 'var(--accent-light)' : 'var(--text-secondary)', cursor: 'pointer' }} onClick={() => { setActiveTab('chatbot'); startNewChat(); }}>Chatbot</button>
-          <button style={{ background: 'none', border: 'none', color: activeTab === 'voice' ? 'var(--accent-light)' : 'var(--text-secondary)', cursor: 'pointer' }} onClick={() => setActiveTab('voice')}>Browser Voice</button>
           <button style={{ background: 'none', border: 'none', color: activeTab === 'request-call' ? 'var(--accent-light)' : 'var(--text-secondary)', cursor: 'pointer' }} onClick={() => setActiveTab('request-call')}>Request Call</button>
           {auth ? (
             <>
-              {auth.role === 'admin' && (
+              {auth.user?.role === 'admin' && (
                 <button style={{ background: 'none', border: 'none', color: activeTab === 'dashboard' ? 'var(--accent-light)' : 'var(--text-secondary)', cursor: 'pointer' }} onClick={() => setActiveTab('dashboard')}>Admin Dashboard</button>
               )}
               <button style={{ backgroundColor: 'var(--bg-tertiary)', border: '1px solid var(--border)', padding: '0.5rem 1rem', borderRadius: '8px', color: 'var(--text-primary)', cursor: 'pointer' }} onClick={handleLogout}>Logout</button>
@@ -264,18 +250,25 @@ export default function App() {
           ) : (
             <button style={{ backgroundColor: 'var(--accent)', border: 'none', padding: '0.5rem 1.25rem', borderRadius: '8px', color: 'var(--text-primary)', cursor: 'pointer', fontWeight: '500' }} onClick={() => setActiveTab('login')}>Admin Login</button>
           )}
+          <button
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            style={{ background: 'none', border: 'none', color: 'var(--text-primary)', cursor: 'pointer', padding: '0.5rem', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--bg-tertiary)' }}
+            title={theme === 'dark' ? "Switch to Light Mode" : "Switch to Dark Mode"}
+          >
+            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
         </nav>
       </header>
 
       {/* CONTAINER */}
       <main style={{ flex: 1, padding: '2rem' }}>
-        
+
         {/* LANDING PAGE */}
         {activeTab === 'landing' && (
           <div style={{ maxWidth: '1000px', margin: '0 auto', textAlign: 'center' }}>
-            <h1 className="gradient-text" style={{ fontSize: '3rem', fontWeight: '800', marginBottom: '1.5rem' }}>Your 24/7 Personal Python & Full-Stack Career Coach</h1>
+            <h1 className="gradient-text" style={{ fontSize: '3rem', fontWeight: '800', marginBottom: '1.5rem' }}>Your 24/7 Academic & Career Coach</h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: '1.25rem', marginBottom: '3rem', maxWidth: '700px', marginInline: 'auto' }}>
-              Connect with CodeMentor via outbound phone call, interactive browser voice, or smart web assistant. Learn python coding step-by-step from grounded developer documentation.
+              Connect with VirtualMentor via outbound phone call or smart web assistant. Learn concepts and code step-by-step from grounded developer documentation.
             </p>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem', marginBottom: '4rem' }}>
@@ -283,12 +276,6 @@ export default function App() {
                 <MessageSquare size={40} color="#6366f1" style={{ marginBottom: '1rem' }} />
                 <h3>Chat with CodeMentor</h3>
                 <p style={{ color: 'var(--text-secondary)', marginTop: '0.5rem' }}>Ask coding questions, debug logic, and view structured, copyable code blocks.</p>
-              </div>
-
-              <div className="glass-card" style={{ padding: '2rem', cursor: 'pointer' }} onClick={() => setActiveTab('voice')}>
-                <Volume2 size={40} color="#10b981" style={{ marginBottom: '1rem' }} />
-                <h3>Talk in Browser</h3>
-                <p style={{ color: 'var(--text-secondary)', marginTop: '0.5rem' }}>Start an immediate audio chat assistant with real-time feedback right here.</p>
               </div>
 
               <div className="glass-card" style={{ padding: '2rem', cursor: 'pointer' }} onClick={() => setActiveTab('request-call')}>
@@ -325,21 +312,21 @@ export default function App() {
                 )}
                 <div>
                   <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>Email Address</label>
-                  <input 
-                    type="email" 
-                    required 
-                    value={loginForm.email} 
-                    onChange={e => setLoginForm({...loginForm, email: e.target.value})}
+                  <input
+                    type="email"
+                    required
+                    value={loginForm.email}
+                    onChange={e => setLoginForm({ ...loginForm, email: e.target.value })}
                     style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border)', backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}
                   />
                 </div>
                 <div>
                   <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>Password</label>
-                  <input 
-                    type="password" 
-                    required 
-                    value={loginForm.password} 
-                    onChange={e => setLoginForm({...loginForm, password: e.target.value})}
+                  <input
+                    type="password"
+                    required
+                    value={loginForm.password}
+                    onChange={e => setLoginForm({ ...loginForm, password: e.target.value })}
                     style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border)', backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}
                   />
                 </div>
@@ -356,8 +343,8 @@ export default function App() {
             <div className="glass-card" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
               <div>
                 <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Select Experience Level</label>
-                <select 
-                  value={chatUserLevel} 
+                <select
+                  value={chatUserLevel}
                   onChange={e => setChatUserLevel(e.target.value)}
                   style={{ width: '100%', padding: '0.5rem', borderRadius: '8px', border: '1px solid var(--border)', backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}
                 >
@@ -366,8 +353,8 @@ export default function App() {
                   <option value="Advanced">Advanced</option>
                 </select>
               </div>
-              <button 
-                onClick={startNewChat} 
+              <button
+                onClick={startNewChat}
                 style={{ width: '100%', padding: '0.75rem', backgroundColor: 'var(--bg-tertiary)', border: '1px solid var(--border)', borderRadius: '8px', color: 'var(--text-primary)', cursor: 'pointer' }}
               >
                 + New Chat
@@ -394,17 +381,17 @@ export default function App() {
                 ) : (
                   messages.map((m, idx) => (
                     <div key={idx} style={{ alignSelf: m.role === 'user' ? 'flex-end' : 'flex-start', maxWidth: '80%' }}>
-                      <div style={{ 
-                        backgroundColor: m.role === 'user' ? 'var(--accent)' : 'var(--bg-tertiary)', 
-                        padding: '1rem', 
+                      <div style={{
+                        backgroundColor: m.role === 'user' ? 'var(--accent)' : 'var(--bg-tertiary)',
+                        padding: '1rem',
                         borderRadius: '12px',
                         border: m.role === 'user' ? 'none' : '1px solid var(--border)'
                       }}>
                         <p style={{ fontSize: '0.95rem', whiteSpace: 'pre-line' }}>{m.content}</p>
-                        
+
                         {/* Render simple code box code helper */}
                         {m.content.includes("```") && (
-                          <button 
+                          <button
                             onClick={() => {
                               const matches = m.content.match(/```(?:python)?([\s\S]+?)```/);
                               if (matches) copyToClipboard(matches[1], idx);
@@ -426,65 +413,19 @@ export default function App() {
                   ))
                 )}
               </div>
-              
+
               <form onSubmit={sendChatMessage} style={{ display: 'flex', gap: '0.75rem', padding: '1rem', borderTop: '1px solid var(--border)', backgroundColor: 'var(--bg-secondary)' }}>
-                <input 
-                  type="text" 
-                  required 
-                  value={chatInput} 
-                  onChange={e => setChatInput(e.target.value)} 
+                <input
+                  type="text"
+                  required
+                  value={chatInput}
+                  onChange={e => setChatInput(e.target.value)}
                   placeholder={activeConv ? "Ask CodeMentor anything..." : "Click + New Chat first"}
                   disabled={!activeConv}
                   style={{ flex: 1, padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border)', backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}
                 />
                 <button type="submit" disabled={!activeConv} style={{ backgroundColor: 'var(--accent)', border: 'none', padding: '0 1.5rem', borderRadius: '8px', color: 'var(--text-primary)', fontWeight: 'bold', cursor: 'pointer' }}>Send</button>
               </form>
-            </div>
-          </div>
-        )}
-
-        {/* BROWSER VOICE ASSISTANT */}
-        {activeTab === 'voice' && (
-          <div style={{ maxWidth: '500px', margin: '2rem auto' }} className="glass-card">
-            <div style={{ padding: '2rem', textAlign: 'center' }}>
-              <Volume2 size={64} color="var(--accent-light)" style={{ marginInline: 'auto', marginBottom: '1.5rem' }} />
-              <h2>Voice Assistant Connection</h2>
-              <p style={{ color: 'var(--text-secondary)', marginTop: '0.5rem', marginBottom: '2rem' }}>
-                Initiate a live audio conversation with CodeMentor right through your web browser.
-              </p>
-
-              <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '2rem' }}>
-                <button 
-                  onClick={toggleVoiceAssistant} 
-                  style={{ 
-                    backgroundColor: voiceState === 'Not Connected' ? 'var(--accent)' : 'var(--error)', 
-                    border: 'none', 
-                    padding: '0.75rem 2rem', 
-                    borderRadius: '50px', 
-                    color: 'var(--text-primary)', 
-                    fontWeight: 'bold', 
-                    cursor: 'pointer' 
-                  }}
-                >
-                  {voiceState === 'Not Connected' ? 'Connect Call' : 'Disconnect'}
-                </button>
-              </div>
-
-              <div style={{ border: '1px solid var(--border)', padding: '1rem', borderRadius: '8px', backgroundColor: 'var(--bg-secondary)', textAlign: 'left' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem', fontSize: '0.85rem' }}>
-                  <span style={{ color: 'var(--text-muted)' }}>Status:</span>
-                  <span style={{ color: 'var(--accent-light)', fontWeight: 'bold' }}>{voiceState}</span>
-                </div>
-                {voiceMessages.length > 0 && (
-                  <div style={{ maxHeight: '150px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.9rem', borderTop: '1px solid var(--border)', paddingTop: '0.5rem' }}>
-                    {voiceMessages.map((vm, i) => (
-                      <p key={i} style={{ color: vm.role === 'assistant' ? 'var(--text-primary)' : 'var(--text-muted)' }}>
-                        <strong>{vm.role.toUpperCase()}:</strong> {vm.content}
-                      </p>
-                    ))}
-                  </div>
-                )}
-              </div>
             </div>
           </div>
         )}
@@ -498,13 +439,13 @@ export default function App() {
 
               <form onSubmit={handleRequestCall} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                 {callRequestStatus && (
-                  <div style={{ 
-                    backgroundColor: callRequestStatus.type === 'error' ? 'rgba(239, 68, 68, 0.1)' : 'rgba(16, 185, 129, 0.1)', 
-                    border: `1px solid ${callRequestStatus.type === 'error' ? 'var(--error)' : 'var(--success)'}`, 
-                    padding: '0.75rem', 
-                    borderRadius: '8px', 
-                    color: callRequestStatus.type === 'error' ? 'var(--error)' : 'var(--success)', 
-                    fontSize: '0.9rem' 
+                  <div style={{
+                    backgroundColor: callRequestStatus.type === 'error' ? 'rgba(239, 68, 68, 0.1)' : 'rgba(16, 185, 129, 0.1)',
+                    border: `1px solid ${callRequestStatus.type === 'error' ? 'var(--error)' : 'var(--success)'}`,
+                    padding: '0.75rem',
+                    borderRadius: '8px',
+                    color: callRequestStatus.type === 'error' ? 'var(--error)' : 'var(--success)',
+                    fontSize: '0.9rem'
                   }}>
                     {callRequestStatus.text}
                   </div>
@@ -513,23 +454,23 @@ export default function App() {
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                   <div>
                     <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>Full Name</label>
-                    <input 
-                      type="text" 
-                      required 
-                      value={callForm.name} 
-                      onChange={e => setCallForm({...callForm, name: e.target.value})}
-                      placeholder="Rahul" 
+                    <input
+                      type="text"
+                      required
+                      value={callForm.name}
+                      onChange={e => setCallForm({ ...callForm, name: e.target.value })}
+                      placeholder="Rahul"
                       style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border)', backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}
                     />
                   </div>
                   <div>
                     <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>Phone Number (E.164)</label>
-                    <input 
-                      type="text" 
-                      required 
-                      value={callForm.phoneNumber} 
-                      onChange={e => setCallForm({...callForm, phoneNumber: e.target.value})}
-                      placeholder="+919876543210" 
+                    <input
+                      type="text"
+                      required
+                      value={callForm.phoneNumber}
+                      onChange={e => setCallForm({ ...callForm, phoneNumber: e.target.value })}
+                      placeholder="+919876543210"
                       style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border)', backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}
                     />
                   </div>
@@ -538,9 +479,9 @@ export default function App() {
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                   <div>
                     <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>Topic of Interest</label>
-                    <select 
-                      value={callForm.topic} 
-                      onChange={e => setCallForm({...callForm, topic: e.target.value})}
+                    <select
+                      value={callForm.topic}
+                      onChange={e => setCallForm({ ...callForm, topic: e.target.value })}
                       style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border)', backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}
                     >
                       <option value="Python basics">Python basics</option>
@@ -552,9 +493,9 @@ export default function App() {
                   </div>
                   <div>
                     <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>Experience Level</label>
-                    <select 
-                      value={callForm.experienceLevel} 
-                      onChange={e => setCallForm({...callForm, experienceLevel: e.target.value})}
+                    <select
+                      value={callForm.experienceLevel}
+                      onChange={e => setCallForm({ ...callForm, experienceLevel: e.target.value })}
                       style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border)', backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}
                     >
                       <option value="Beginner">Beginner</option>
@@ -566,18 +507,18 @@ export default function App() {
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '0.5rem' }}>
                   <label style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', cursor: 'pointer', fontSize: '0.9rem' }}>
-                    <input 
-                      type="checkbox" 
-                      checked={callForm.consentGiven} 
-                      onChange={e => setCallForm({...callForm, consentGiven: e.target.checked})}
+                    <input
+                      type="checkbox"
+                      checked={callForm.consentGiven}
+                      onChange={e => setCallForm({ ...callForm, consentGiven: e.target.checked })}
                     />
                     I explicitly consent to receive an automated AI coaching call.
                   </label>
                   <label style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', cursor: 'pointer', fontSize: '0.9rem' }}>
-                    <input 
-                      type="checkbox" 
-                      checked={callForm.acknowledgement} 
-                      onChange={e => setCallForm({...callForm, acknowledgement: e.target.checked})}
+                    <input
+                      type="checkbox"
+                      checked={callForm.acknowledgement}
+                      onChange={e => setCallForm({ ...callForm, acknowledgement: e.target.checked })}
                     />
                     I acknowledge that this call is generated by an artificial intelligence.
                   </label>
@@ -593,7 +534,7 @@ export default function App() {
         {activeTab === 'dashboard' && auth && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
             <h2>CodeMentor AI Administration Dashboard</h2>
-            
+
             {/* OVERVIEW STATS */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1.5rem' }}>
               <div className="glass-card" style={{ padding: '1.5rem' }}>
@@ -601,20 +542,36 @@ export default function App() {
                 <p style={{ fontSize: '2rem', fontWeight: 'bold', marginTop: '0.5rem' }}>{analytics.totalCalls}</p>
               </div>
               <div className="glass-card" style={{ padding: '1.5rem' }}>
-                <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Successful Calls</span>
-                <p style={{ fontSize: '2rem', fontWeight: 'bold', color: 'var(--success)', marginTop: '0.5rem' }}>{analytics.successfulCalls}</p>
-              </div>
-              <div className="glass-card" style={{ padding: '1.5rem' }}>
-                <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Failed Calls</span>
-                <p style={{ fontSize: '2rem', fontWeight: 'bold', color: 'var(--error)', marginTop: '0.5rem' }}>{analytics.failedCalls}</p>
-              </div>
-              <div className="glass-card" style={{ padding: '1.5rem' }}>
-                <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Avg Call Duration</span>
-                <p style={{ fontSize: '2rem', fontWeight: 'bold', marginTop: '0.5rem' }}>{analytics.averageDuration}s</p>
-              </div>
-              <div className="glass-card" style={{ padding: '1.5rem' }}>
                 <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Chat Conversations</span>
                 <p style={{ fontSize: '2rem', fontWeight: 'bold', marginTop: '0.5rem' }}>{analytics.totalChats}</p>
+              </div>
+              <div className="glass-card" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', border: '1px solid var(--accent)' }}>
+                <div>
+                  <span style={{ fontSize: '0.85rem', color: 'var(--accent-light)', fontWeight: 'bold' }}>Vapi Platform logs</span>
+                  <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>View live logs, audio records, and costing data.</p>
+                </div>
+                <a
+                  href="https://dashboard.vapi.ai/logs?datePreset=last7d"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'block',
+                    backgroundColor: 'var(--accent)',
+                    color: 'var(--text-primary)',
+                    textDecoration: 'none',
+                    padding: '0.4rem 0.75rem',
+                    borderRadius: '6px',
+                    fontSize: '0.75rem',
+                    fontWeight: 'bold',
+                    textAlign: 'center',
+                    marginTop: '0.5rem',
+                    transition: 'opacity 0.2s'
+                  }}
+                  onMouseOver={e => e.currentTarget.style.opacity = '0.9'}
+                  onMouseOut={e => e.currentTarget.style.opacity = '1'}
+                >
+                  Open Vapi Logs ↗
+                </a>
               </div>
             </div>
 
@@ -632,22 +589,30 @@ export default function App() {
                   </tr>
                 </thead>
                 <tbody>
-                  {calls.map(c => (
-                    <tr key={c._id} style={{ borderBottom: '1px solid rgba(255,255,255,0.02)', fontSize: '0.95rem' }}>
-                      <td style={{ padding: '1rem' }}>{c.providerCallId || 'N/A'}</td>
-                      <td style={{ padding: '1rem', textTransform: 'capitalize' }}>{c.direction}</td>
-                      <td style={{ padding: '1rem' }}>{c.duration}s</td>
-                      <td style={{ padding: '1rem', color: c.status === 'Completed' ? 'var(--success)' : 'var(--warning)' }}>{c.status}</td>
-                      <td style={{ padding: '1rem' }}>
-                        <button 
-                          onClick={() => setSelectedCall(c)} 
-                          style={{ backgroundColor: 'var(--bg-tertiary)', border: '1px solid var(--border)', padding: '0.25rem 0.75rem', borderRadius: '4px', color: 'var(--text-primary)', cursor: 'pointer' }}
-                        >
-                          Review
-                        </button>
+                  {calls.length === 0 ? (
+                    <tr>
+                      <td colSpan="5" style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+                        No call logs found. Try making an outbound request or check backend console.
                       </td>
                     </tr>
-                  ))}
+                  ) : (
+                    calls.map(c => (
+                      <tr key={c._id} style={{ borderBottom: '1px solid rgba(255,255,255,0.02)', fontSize: '0.95rem' }}>
+                        <td style={{ padding: '1rem' }}>{c.providerCallId || 'N/A'}</td>
+                        <td style={{ padding: '1rem', textTransform: 'capitalize' }}>{c.direction}</td>
+                        <td style={{ padding: '1rem' }}>{c.duration}s</td>
+                        <td style={{ padding: '1rem', color: c.status === 'Completed' ? 'var(--success)' : 'var(--warning)' }}>{c.status}</td>
+                        <td style={{ padding: '1rem' }}>
+                          <button
+                            onClick={() => setSelectedCall(c)}
+                            style={{ backgroundColor: 'var(--bg-tertiary)', border: '1px solid var(--border)', padding: '0.25rem 0.75rem', borderRadius: '4px', color: 'var(--text-primary)', cursor: 'pointer' }}
+                          >
+                            Review
+                          </button>
+                        </td>
+                      </tr>
+                    ))
+                  )}
                 </tbody>
               </table>
             </div>
@@ -688,22 +653,22 @@ export default function App() {
                   )}
                   <div>
                     <label style={{ display: 'block', marginBottom: '0.25rem', fontSize: '0.85rem' }}>Question (Title)</label>
-                    <input 
-                      type="text" 
-                      required 
-                      value={knowledgeForm.title} 
-                      onChange={e => setKnowledgeForm({...knowledgeForm, title: e.target.value})}
+                    <input
+                      type="text"
+                      required
+                      value={knowledgeForm.title}
+                      onChange={e => setKnowledgeForm({ ...knowledgeForm, title: e.target.value })}
                       placeholder="e.g. What is python GIL?"
                       style={{ width: '100%', padding: '0.5rem', borderRadius: '8px', border: '1px solid var(--border)', backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}
                     />
                   </div>
                   <div>
                     <label style={{ display: 'block', marginBottom: '0.25rem', fontSize: '0.85rem' }}>Answer (Content)</label>
-                    <textarea 
-                      required 
+                    <textarea
+                      required
                       rows={4}
-                      value={knowledgeForm.content} 
-                      onChange={e => setKnowledgeForm({...knowledgeForm, content: e.target.value})}
+                      value={knowledgeForm.content}
+                      onChange={e => setKnowledgeForm({ ...knowledgeForm, content: e.target.value })}
                       placeholder="Detail explanation..."
                       style={{ width: '100%', padding: '0.5rem', borderRadius: '8px', border: '1px solid var(--border)', backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}
                     />

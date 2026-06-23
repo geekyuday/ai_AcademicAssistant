@@ -104,6 +104,7 @@ describe('Node.js Backend API Suite', () => {
     // First delivery
     const res1 = await request(app)
       .post('/api/webhooks/vapi')
+      .set('x-vapi-secret', process.env.VAPI_WEBHOOK_SECRET || '')
       .send(webhookPayload);
     expect(res1.status).to.equal(200);
     expect(res1.body.status).to.equal('processed');
@@ -111,6 +112,7 @@ describe('Node.js Backend API Suite', () => {
     // Duplicate delivery check
     const res2 = await request(app)
       .post('/api/webhooks/vapi')
+      .set('x-vapi-secret', process.env.VAPI_WEBHOOK_SECRET || '')
       .send(webhookPayload);
     expect(res2.status).to.equal(200);
     expect(res2.body.status).to.equal('ignored');

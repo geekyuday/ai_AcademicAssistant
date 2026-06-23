@@ -20,6 +20,9 @@
   --warning: #f59e0b;
   --error: #ef4444;
   --border: #2d3748;
+  
+  --glass-bg: rgba(22, 27, 38, 0.85);
+  --glass-shadow: rgba(0, 0, 0, 0.37);
 }
 
 * {
@@ -42,11 +45,11 @@ button, input, select, textarea {
 
 /* Glassmorphism utility card */
 .glass-card {
-  background: rgba(22, 27, 38, 0.8);
+  background: var(--glass-bg);
   backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-radius: 16px;
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  box-shadow: 0 8px 32px 0 var(--glass-shadow);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -93,4 +96,45 @@ pre {
 
 code {
   font-family: var(--font-mono);
+}
+
+/* Audio Visualizer Wave Animation */
+@keyframes wave-bounce {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1.0);
+  }
+}
+
+.wave-bar {
+  animation: wave-bounce 1s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.wave-bar.idle {
+  animation-play-state: paused;
+  transform: scaleY(0.2);
+}
+
+.wave-bar.active {
+  animation-play-state: running;
+}
+
+/* Light Theme Variables */
+.light-theme {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f1f5f9;
+  
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  
+  --border: #cbd5e1;
+  --accent-glow: rgba(79, 70, 229, 0.08);
+  
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-shadow: rgba(148, 163, 184, 0.15);
 }

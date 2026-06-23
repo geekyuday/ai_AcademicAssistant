@@ -2,551 +2,673 @@
   {
     "category": "python",
     "question": "What is the difference between a Python list and tuple?",
-    "answer": "A list is mutable, meaning its elements can be modified after creation, and it is defined using square brackets []. A tuple is immutable, meaning its elements cannot be changed once defined, and it uses parentheses (). Tuples are generally faster and memory-efficient compared to lists, making them suitable for read-only data."
+    "answer": "A list is mutable, meaning its elements can be modified after creation, and it is defined using square brackets []. A tuple is immutable, meaning its elements cannot be changed once defined, and it uses parentheses (). Tuples are generally faster and memory-efficient compared to lists, making them suitable for read-only data.",
+    "id": "kb_1"
   },
   {
     "category": "python",
     "question": "Explain Python decorators with a simple example.",
-    "answer": "A decorator is a function that takes another function as an argument, extends its behavior without modifying it explicitly, and returns a new function. \nExample:\n```python\ndef my_decorator(func):\n    def wrapper():\n        print(\"Before function execution\")\n        func()\n        print(\"After function execution\")\n    return wrapper\n\n@my_decorator\ndef greet():\n    print(\"Hello!\")\ngreet()\n```"
+    "answer": "A decorator is a function that takes another function as an argument, extends its behavior without modifying it explicitly, and returns a new function. \nExample:\n```python\ndef my_decorator(func):\n    def wrapper():\n        print(\"Before function execution\")\n        func()\n        print(\"After function execution\")\n    return wrapper\n\n@my_decorator\ndef greet():\n    print(\"Hello!\")\ngreet()\n```",
+    "id": "kb_2"
   },
   {
     "category": "python",
     "question": "What are Python Generators?",
-    "answer": "Generators are functions that return an iterator using the `yield` keyword. Instead of returning all values at once, they yield values one at a time, pausing execution between yields. This makes them extremely memory-efficient for working with large datasets."
+    "answer": "Generators are functions that return an iterator using the `yield` keyword. Instead of returning all values at once, they yield values one at a time, pausing execution between yields. This makes them extremely memory-efficient for working with large datasets.",
+    "id": "kb_3"
   },
   {
     "category": "python",
     "question": "What is the purpose of __init__ in Python?",
-    "answer": "The `__init__` method is the constructor for a class. It is automatically called when a new object of the class is instantiated, and it is used to initialize the object's attributes."
+    "answer": "The `__init__` method is the constructor for a class. It is automatically called when a new object of the class is instantiated, and it is used to initialize the object's attributes.",
+    "id": "kb_4"
   },
   {
     "category": "python",
     "question": "How does exception handling work in Python?",
-    "answer": "Python uses try, except, else, and finally blocks to handle exceptions. Code that may raise an error goes inside `try`. The `except` block catches specific errors. The `else` block runs if no errors occurred, and `finally` always executes to clean up resources."
+    "answer": "Python uses try, except, else, and finally blocks to handle exceptions. Code that may raise an error goes inside `try`. The `except` block catches specific errors. The `else` block runs if no errors occurred, and `finally` always executes to clean up resources.",
+    "id": "kb_5"
   },
   {
     "category": "python",
     "question": "What is PEP 8?",
-    "answer": "PEP 8 is Python's style guide. It describes best practices for writing clean, readable Python code, including indentation rules (4 spaces), variable naming conventions (snake_case), and maximum line lengths (79 characters)."
+    "answer": "PEP 8 is Python's style guide. It describes best practices for writing clean, readable Python code, including indentation rules (4 spaces), variable naming conventions (snake_case), and maximum line lengths (79 characters).",
+    "id": "kb_6"
   },
   {
     "category": "python",
     "question": "What is a lambda function in Python?",
-    "answer": "A lambda function is an anonymous, single-line function defined using the `lambda` keyword. It can take any number of arguments but can only contain one expression. For example: `add = lambda x, y: x + y`."
+    "answer": "A lambda function is an anonymous, single-line function defined using the `lambda` keyword. It can take any number of arguments but can only contain one expression. For example: `add = lambda x, y: x + y`.",
+    "id": "kb_7"
   },
   {
     "category": "python",
     "question": "What is the difference between is and == in Python?",
-    "answer": "The `==` operator compares the values of two objects to check if they are equal. The `is` operator compares the identity of two objects to check if they point to the exact same location in memory."
+    "answer": "The `==` operator compares the values of two objects to check if they are equal. The `is` operator compares the identity of two objects to check if they point to the exact same location in memory.",
+    "id": "kb_8"
   },
   {
     "category": "python",
     "question": "Explain list comprehensions in Python.",
-    "answer": "List comprehension provides a concise way to create lists. It consists of brackets containing an expression followed by a for clause. For example: `squares = [x**2 for x in range(10)]` builds a list of squares."
+    "answer": "List comprehension provides a concise way to create lists. It consists of brackets containing an expression followed by a for clause. For example: `squares = [x**2 for x in range(10)]` builds a list of squares.",
+    "id": "kb_9"
   },
   {
     "category": "python",
     "question": "What is the Global Interpreter Lock (GIL)?",
-    "answer": "The GIL is a mutex in CPython that allows only one thread to execute Python bytecodes at a time. This prevents multiple threads from executing Python code in parallel, limiting CPU-bound multi-threaded performance but making memory management simpler."
+    "answer": "The GIL is a mutex in CPython that allows only one thread to execute Python bytecodes at a time. This prevents multiple threads from executing Python code in parallel, limiting CPU-bound multi-threaded performance but making memory management simpler.",
+    "id": "kb_10"
   },
   {
     "category": "python",
     "question": "What are *args and **kwargs in Python?",
-    "answer": "*args allows a function to accept any number of positional arguments as a tuple. **kwargs allows a function to accept any number of keyword arguments as a dictionary."
+    "answer": "*args allows a function to accept any number of positional arguments as a tuple. **kwargs allows a function to accept any number of keyword arguments as a dictionary.",
+    "id": "kb_11"
   },
   {
     "category": "python",
     "question": "What is self in Python classes?",
-    "answer": "`self` represents the instance of the class. By using `self`, you can access the attributes and methods of the specific object being manipulated."
+    "answer": "`self` represents the instance of the class. By using `self`, you can access the attributes and methods of the specific object being manipulated.",
+    "id": "kb_12"
   },
   {
     "category": "python",
     "question": "How do you copy an object in Python?",
-    "answer": "You can copy objects using the `copy` module. A shallow copy (`copy.copy()`) creates a new object but inserts references to the original nested objects. A deep copy (`copy.deepcopy()`) duplicates everything recursively."
+    "answer": "You can copy objects using the `copy` module. A shallow copy (`copy.copy()`) creates a new object but inserts references to the original nested objects. A deep copy (`copy.deepcopy()`) duplicates everything recursively.",
+    "id": "kb_13"
   },
   {
     "category": "python",
     "question": "What is the difference between range and xrange?",
-    "answer": "In Python 2, `range` returns a list while `xrange` returns a generator-like object. In Python 3, `xrange` was removed, and the standard `range` function behaves like Python 2's `xrange` (lazy evaluation)."
+    "answer": "In Python 2, `range` returns a list while `xrange` returns a generator-like object. In Python 3, `xrange` was removed, and the standard `range` function behaves like Python 2's `xrange` (lazy evaluation).",
+    "id": "kb_14"
   },
   {
     "category": "python",
     "question": "How do you manage dependencies in Python?",
-    "answer": "Dependencies are managed using package managers like `pip` along with virtual environments (like `venv` or `virtualenv`) or tools like `pipenv` or `poetry` to isolate package versions."
+    "answer": "Dependencies are managed using package managers like `pip` along with virtual environments (like `venv` or `virtualenv`) or tools like `pipenv` or `poetry` to isolate package versions.",
+    "id": "kb_15"
   },
   {
     "category": "python",
     "question": "What is docstring in Python?",
-    "answer": "A docstring is a string literal written as the first statement in a class, function, or module definition, used to document what the code does. It is surrounded by triple quotes."
+    "answer": "A docstring is a string literal written as the first statement in a class, function, or module definition, used to document what the code does. It is surrounded by triple quotes.",
+    "id": "kb_16"
   },
   {
     "category": "python",
     "question": "What are namespaces in Python?",
-    "answer": "A namespace is a system that ensures all names in a program are unique and can be resolved without conflict. Python implements namespaces as dictionaries mapping names to objects (e.g., local, global, and built-in namespaces)."
+    "answer": "A namespace is a system that ensures all names in a program are unique and can be resolved without conflict. Python implements namespaces as dictionaries mapping names to objects (e.g., local, global, and built-in namespaces).",
+    "id": "kb_17"
   },
   {
     "category": "python",
     "question": "Explain the difference between deep copy and shallow copy.",
-    "answer": "Shallow copy constructs a new compound object and inserts references into it to the objects found in the original. Deep copy constructs a new compound object and recursively inserts copies into it of the original objects."
+    "answer": "Shallow copy constructs a new compound object and inserts references into it to the objects found in the original. Deep copy constructs a new compound object and recursively inserts copies into it of the original objects.",
+    "id": "kb_18"
   },
   {
     "category": "python",
     "question": "How does memory management work in Python?",
-    "answer": "Memory management is handled automatically by Python's private heap space, garbage collector, and reference counting. When an object's reference count drops to zero, its memory is deallocated."
+    "answer": "Memory management is handled automatically by Python's private heap space, garbage collector, and reference counting. When an object's reference count drops to zero, its memory is deallocated.",
+    "id": "kb_19"
   },
   {
     "category": "python",
     "question": "What is the use of the pass statement?",
-    "answer": "The `pass` statement is a null operation. It is used as a placeholder in empty functions, loops, or classes where syntactically code is required but no action is needed."
+    "answer": "The `pass` statement is a null operation. It is used as a placeholder in empty functions, loops, or classes where syntactically code is required but no action is needed.",
+    "id": "kb_20"
   },
   {
     "category": "python",
     "question": "How do you read a file in Python?",
-    "answer": "You can read files using the built-in `open` function, preferably inside a `with` statement to ensure the file is closed automatically. Example:\n```python\nwith open('file.txt', 'r') as f:\n    content = f.read()\n```"
+    "answer": "You can read files using the built-in `open` function, preferably inside a `with` statement to ensure the file is closed automatically. Example:\n```python\nwith open('file.txt', 'r') as f:\n    content = f.read()\n```",
+    "id": "kb_21"
   },
   {
     "category": "python",
     "question": "What is the difference between append and extend in list?",
-    "answer": "`append` adds its argument as a single element to the end of a list. `extend` iterates over its argument and adds each element to the list, expanding the list's length."
+    "answer": "`append` adds its argument as a single element to the end of a list. `extend` iterates over its argument and adds each element to the list, expanding the list's length.",
+    "id": "kb_22"
   },
   {
     "category": "python",
     "question": "What is a dictionary comprehension?",
-    "answer": "A dictionary comprehension is a concise syntax to create dictionaries from iterables. Example: `square_dict = {x: x**2 for x in range(5)}` produces `{0: 0, 1: 1, 2: 4, 3: 9, 4: 16}`."
+    "answer": "A dictionary comprehension is a concise syntax to create dictionaries from iterables. Example: `square_dict = {x: x**2 for x in range(5)}` produces `{0: 0, 1: 1, 2: 4, 3: 9, 4: 16}`.",
+    "id": "kb_23"
   },
   {
     "category": "python",
     "question": "What are built-in types in Python?",
-    "answer": "Common built-in types include numeric types (int, float, complex), sequence types (list, tuple, range), text type (str), mapping type (dict), set types (set, frozenset), and boolean (bool)."
+    "answer": "Common built-in types include numeric types (int, float, complex), sequence types (list, tuple, range), text type (str), mapping type (dict), set types (set, frozenset), and boolean (bool).",
+    "id": "kb_24"
   },
   {
     "category": "python",
     "question": "What is recursion in Python?",
-    "answer": "Recursion is a programming technique where a function calls itself directly or indirectly to solve a problem by breaking it down into smaller sub-problems. It requires a base case to prevent infinite recursion."
+    "answer": "Recursion is a programming technique where a function calls itself directly or indirectly to solve a problem by breaking it down into smaller sub-problems. It requires a base case to prevent infinite recursion.",
+    "id": "kb_25"
   },
   {
     "category": "python",
     "question": "How do you check type of a variable in Python?",
-    "answer": "You can use the `type()` function to get the type of a variable, or use `isinstance(variable, type)` which supports inheritance checks and is preferred for type verification."
+    "answer": "You can use the `type()` function to get the type of a variable, or use `isinstance(variable, type)` which supports inheritance checks and is preferred for type verification.",
+    "id": "kb_26"
   },
   {
     "category": "python",
     "question": "Explain method resolution order (MRO) in Python.",
-    "answer": "MRO is the order in which Python searches for a method or attribute in a class hierarchy when multiple inheritance is involved. It is computed using the C3 Linearization algorithm."
+    "answer": "MRO is the order in which Python searches for a method or attribute in a class hierarchy when multiple inheritance is involved. It is computed using the C3 Linearization algorithm.",
+    "id": "kb_27"
   },
   {
     "category": "python",
     "question": "What is the difference between a set and a list?",
-    "answer": "A list maintains element order, allows duplicate values, and is indexed. A set is unordered, contains only unique elements, is unindexed, and is optimized for membership testing."
+    "answer": "A list maintains element order, allows duplicate values, and is indexed. A set is unordered, contains only unique elements, is unindexed, and is optimized for membership testing.",
+    "id": "kb_28"
   },
   {
     "category": "python",
     "question": "What are Python magic methods?",
-    "answer": "Magic methods (also called dunder methods) are special methods with double underscores before and after their name, such as `__str__`, `__init__`, and `__add__`. They customize the behavior of custom objects."
+    "answer": "Magic methods (also called dunder methods) are special methods with double underscores before and after their name, such as `__str__`, `__init__`, and `__add__`. They customize the behavior of custom objects.",
+    "id": "kb_29"
   },
   {
     "category": "python",
     "question": "How do you generate random numbers in Python?",
-    "answer": "You can use Python's built-in `random` module. For example, `random.random()` generates a float between 0 and 1, and `random.randint(a, b)` generates an integer between a and b inclusive."
+    "answer": "You can use Python's built-in `random` module. For example, `random.random()` generates a float between 0 and 1, and `random.randint(a, b)` generates an integer between a and b inclusive.",
+    "id": "kb_30"
   },
   {
     "category": "python",
     "question": "What is ternary operator in Python?",
-    "answer": "Python supports a conditional expression acting as a ternary operator. The syntax is: `x if condition else y`."
+    "answer": "Python supports a conditional expression acting as a ternary operator. The syntax is: `x if condition else y`.",
+    "id": "kb_31"
   },
   {
     "category": "python",
     "question": "What is the use of nonlocals in Python?",
-    "answer": "The `nonlocal` keyword is used in nested functions to declare that a variable does not belong to the inner function's local scope, but to the outer (enclosing) function's scope."
+    "answer": "The `nonlocal` keyword is used in nested functions to declare that a variable does not belong to the inner function's local scope, but to the outer (enclosing) function's scope.",
+    "id": "kb_32"
   },
   {
     "category": "python",
     "question": "What is the difference between remove and pop on lists?",
-    "answer": "`remove(value)` deletes the first occurrence of the specified value. `pop(index)` removes and returns the element at the given index (defaults to the last element)."
+    "answer": "`remove(value)` deletes the first occurrence of the specified value. `pop(index)` removes and returns the element at the given index (defaults to the last element).",
+    "id": "kb_33"
   },
   {
     "category": "python",
     "question": "What is pickling and unpickling?",
-    "answer": "Pickling is the process of converting a Python object structure into a byte stream. Unpickling is the inverse operation, converting a byte stream back into an active Python object."
+    "answer": "Pickling is the process of converting a Python object structure into a byte stream. Unpickling is the inverse operation, converting a byte stream back into an active Python object.",
+    "id": "kb_34"
   },
   {
     "category": "python",
     "question": "What is the use of negative indexing?",
-    "answer": "Negative indices count from the end of a sequence. `-1` refers to the last element, `-2` refers to the second to last element, and so on."
+    "answer": "Negative indices count from the end of a sequence. `-1` refers to the last element, `-2` refers to the second to last element, and so on.",
+    "id": "kb_35"
   },
   {
     "category": "python",
     "question": "What is the yield keyword?",
-    "answer": "`yield` is used to return a value from a generator function without destroying its state. When the generator is iterated, execution resumes right after the `yield` statement."
+    "answer": "`yield` is used to return a value from a generator function without destroying its state. When the generator is iterated, execution resumes right after the `yield` statement.",
+    "id": "kb_36"
   },
   {
     "category": "python",
     "question": "What is clean code in Python?",
-    "answer": "Clean code in Python means writing code that follows PEP 8 style, uses descriptive names, avoids redundancy (DRY principle), is documented, has tests, and uses idiomatic Python features (Pythonic code)."
+    "answer": "Clean code in Python means writing code that follows PEP 8 style, uses descriptive names, avoids redundancy (DRY principle), is documented, has tests, and uses idiomatic Python features (Pythonic code).",
+    "id": "kb_37"
   },
   {
     "category": "python",
     "question": "How do you run shell commands from Python?",
-    "answer": "You should use the built-in `subprocess` module. `subprocess.run()` is the recommended way to execute shell commands and capture their output safely."
+    "answer": "You should use the built-in `subprocess` module. `subprocess.run()` is the recommended way to execute shell commands and capture their output safely.",
+    "id": "kb_38"
   },
   {
     "category": "python",
     "question": "What is monkey patching in Python?",
-    "answer": "Monkey patching refers to dynamic modifications of a class or module at runtime, usually to change behavior or fix bugs without modifying the original source code."
+    "answer": "Monkey patching refers to dynamic modifications of a class or module at runtime, usually to change behavior or fix bugs without modifying the original source code.",
+    "id": "kb_39"
   },
   {
     "category": "python",
     "question": "What is the use of zip function?",
-    "answer": "The `zip()` function takes iterables, aggregates them in a tuple, and returns an iterator of tuples. Example: `list(zip([1,2], ['a','b']))` results in `[(1, 'a'), (2, 'b')]`."
+    "answer": "The `zip()` function takes iterables, aggregates them in a tuple, and returns an iterator of tuples. Example: `list(zip([1,2], ['a','b']))` results in `[(1, 'a'), (2, 'b')]`.",
+    "id": "kb_40"
   },
   {
     "category": "python",
     "question": "What is a module and a package?",
-    "answer": "A module is a single Python file containing code. A package is a directory containing multiple modules and an optional `__init__.py` file to signal that it is a package."
+    "answer": "A module is a single Python file containing code. A package is a directory containing multiple modules and an optional `__init__.py` file to signal that it is a package.",
+    "id": "kb_41"
   },
   {
     "category": "python",
     "question": "How does python compile code?",
-    "answer": "Python compiles source code (`.py` files) into byte code (`.pyc` files) automatically. The Python Virtual Machine (PVM) then interprets this byte code."
+    "answer": "Python compiles source code (`.py` files) into byte code (`.pyc` files) automatically. The Python Virtual Machine (PVM) then interprets this byte code.",
+    "id": "kb_42"
   },
   {
     "category": "python",
     "question": "What is the difference between thread and process in Python?",
-    "answer": "A process is an independent execution unit with its own memory space. A thread is a path of execution within a process that shares memory. Due to the GIL, multi-threading in Python is best for I/O-bound tasks, while multi-processing is best for CPU-bound tasks."
+    "answer": "A process is an independent execution unit with its own memory space. A thread is a path of execution within a process that shares memory. Due to the GIL, multi-threading in Python is best for I/O-bound tasks, while multi-processing is best for CPU-bound tasks.",
+    "id": "kb_43"
   },
   {
     "category": "python",
     "question": "What is an abstract class in Python?",
-    "answer": "An abstract class is a class that cannot be instantiated and is meant to be subclassed. It is created using Python's `abc` module and the `@abstractmethod` decorator."
+    "answer": "An abstract class is a class that cannot be instantiated and is meant to be subclassed. It is created using Python's `abc` module and the `@abstractmethod` decorator.",
+    "id": "kb_44"
   },
   {
     "category": "python",
     "question": "What is the purpose of the sys module?",
-    "answer": "The `sys` module provides access to variables and functions that interact closely with the interpreter, such as command-line arguments (`sys.argv`) and standard streams (`sys.stdout`)."
+    "answer": "The `sys` module provides access to variables and functions that interact closely with the interpreter, such as command-line arguments (`sys.argv`) and standard streams (`sys.stdout`).",
+    "id": "kb_45"
   },
   {
     "category": "python",
     "question": "Explain python properties.",
-    "answer": "Properties allow you to define getter, setter, and deleter methods for instance variables using the `@property` decorator, making attribute access look clean while adding custom logic under the hood."
+    "answer": "Properties allow you to define getter, setter, and deleter methods for instance variables using the `@property` decorator, making attribute access look clean while adding custom logic under the hood.",
+    "id": "kb_46"
   },
   {
     "category": "python",
     "question": "What is a python virtual environment?",
-    "answer": "A virtual environment is a self-contained directory tree that contains a Python installation for a particular version of Python, plus a number of additional packages, ensuring project isolation."
+    "answer": "A virtual environment is a self-contained directory tree that contains a Python installation for a particular version of Python, plus a number of additional packages, ensuring project isolation.",
+    "id": "kb_47"
   },
   {
     "category": "python",
     "question": "How do you check if a key exists in a dictionary?",
-    "answer": "You can use the `in` operator. For example: `if 'key' in my_dict:`."
+    "answer": "You can use the `in` operator. For example: `if 'key' in my_dict:`.",
+    "id": "kb_48"
   },
   {
     "category": "python",
     "question": "Explain any two string methods in Python.",
-    "answer": "`split()` splits a string into a list based on a delimiter. `strip()` removes leading and trailing whitespaces from a string."
+    "answer": "`split()` splits a string into a list based on a delimiter. `strip()` removes leading and trailing whitespaces from a string.",
+    "id": "kb_49"
   },
   {
     "category": "python",
     "question": "What is type hinting in Python?",
-    "answer": "Type hinting is a syntax introduced in Python 3.5 that allows you to declare types of variables, function parameters, and return values (e.g., `def add(x: int) -> int:`). It aids IDE autocomplete and static analyzers like mypy."
+    "answer": "Type hinting is a syntax introduced in Python 3.5 that allows you to declare types of variables, function parameters, and return values (e.g., `def add(x: int) -> int:`). It aids IDE autocomplete and static analyzers like mypy.",
+    "id": "kb_50"
   },
   {
     "category": "backend",
     "question": "What is Node.js?",
-    "answer": "Node.js is an open-source, cross-platform JavaScript runtime environment built on Chrome's V8 engine that allows developers to write backend server-side code using JavaScript."
+    "answer": "Node.js is an open-source, cross-platform JavaScript runtime environment built on Chrome's V8 engine that allows developers to write backend server-side code using JavaScript.",
+    "id": "kb_51"
   },
   {
     "category": "backend",
     "question": "How does Node.js handle concurrency?",
-    "answer": "Node.js uses a single-threaded event loop architecture combined with non-blocking I/O operations. Heavy I/O tasks are delegated to the operating system or worker threads via libuv, allowing Node.js to handle thousands of concurrent requests efficiently."
+    "answer": "Node.js uses a single-threaded event loop architecture combined with non-blocking I/O operations. Heavy I/O tasks are delegated to the operating system or worker threads via libuv, allowing Node.js to handle thousands of concurrent requests efficiently.",
+    "id": "kb_52"
   },
   {
     "category": "backend",
     "question": "Explain Express.js middleware.",
-    "answer": "Middleware functions are functions that have access to the request object (req), response object (res), and the next middleware function in the application's request-response cycle. They can execute code, modify request/response objects, end the cycle, or call the next middleware."
+    "answer": "Middleware functions are functions that have access to the request object (req), response object (res), and the next middleware function in the application's request-response cycle. They can execute code, modify request/response objects, end the cycle, or call the next middleware.",
+    "id": "kb_53"
   },
   {
     "category": "backend",
     "question": "What is a RESTful API?",
-    "answer": "A RESTful API is an architectural style for designing networked applications. It relies on a stateless, client-server communication protocol, almost always HTTP, using standard HTTP methods like GET, POST, PUT, and DELETE to manage resources identified by URLs."
+    "answer": "A RESTful API is an architectural style for designing networked applications. It relies on a stateless, client-server communication protocol, almost always HTTP, using standard HTTP methods like GET, POST, PUT, and DELETE to manage resources identified by URLs.",
+    "id": "kb_54"
   },
   {
     "category": "backend",
     "question": "What is JWT authentication?",
-    "answer": "JSON Web Token (JWT) is an open standard that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. It is commonly used for stateless authentication where the client sends the token in the Authorization header on every request."
+    "answer": "JSON Web Token (JWT) is an open standard that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. It is commonly used for stateless authentication where the client sends the token in the Authorization header on every request.",
+    "id": "kb_55"
   },
   {
     "category": "backend",
     "question": "What is CORS?",
-    "answer": "Cross-Origin Resource Sharing (CORS) is a security mechanism enforced by web browsers that restricts cross-origin HTTP requests. Servers use CORS headers to specify which origins are permitted to access their resources."
+    "answer": "Cross-Origin Resource Sharing (CORS) is a security mechanism enforced by web browsers that restricts cross-origin HTTP requests. Servers use CORS headers to specify which origins are permitted to access their resources.",
+    "id": "kb_56"
   },
   {
     "category": "backend",
     "question": "What is the difference between SQL and NoSQL databases?",
-    "answer": "SQL databases are relational, table-based, have a predefined schema, and are optimized for complex queries and ACID transactions. NoSQL databases are non-relational, document or key-value based, have dynamic schemas, and are optimized for horizontal scalability and high-throughput write/read operations."
+    "answer": "SQL databases are relational, table-based, have a predefined schema, and are optimized for complex queries and ACID transactions. NoSQL databases are non-relational, document or key-value based, have dynamic schemas, and are optimized for horizontal scalability and high-throughput write/read operations.",
+    "id": "kb_57"
   },
   {
     "category": "backend",
     "question": "What is FastAPI?",
-    "answer": "FastAPI is a modern, fast, high-performance web framework for building APIs with Python 3.8+ based on standard Python type hints. It is built on top of Starlette and Uvicorn, and automatically generates interactive API documentation (Swagger UI)."
+    "answer": "FastAPI is a modern, fast, high-performance web framework for building APIs with Python 3.8+ based on standard Python type hints. It is built on top of Starlette and Uvicorn, and automatically generates interactive API documentation (Swagger UI).",
+    "id": "kb_58"
   },
   {
     "category": "backend",
     "question": "What are webhooks?",
-    "answer": "A webhook is a way for an app to provide other applications with real-time information. It delivers data to other applications as it happens, meaning you get data immediately via an HTTP POST request, unlike typical APIs where you would need to poll for data."
+    "answer": "A webhook is a way for an app to provide other applications with real-time information. It delivers data to other applications as it happens, meaning you get data immediately via an HTTP POST request, unlike typical APIs where you would need to poll for data.",
+    "id": "kb_59"
   },
   {
     "category": "backend",
     "question": "What is event-driven programming?",
-    "answer": "Event-driven programming is a paradigm where the flow of the program is determined by events such as user actions, sensor outputs, or message arrivals from other programs. Node.js leverages this heavily using the EventEmitter class."
+    "answer": "Event-driven programming is a paradigm where the flow of the program is determined by events such as user actions, sensor outputs, or message arrivals from other programs. Node.js leverages this heavily using the EventEmitter class.",
+    "id": "kb_60"
   },
   {
     "category": "backend",
     "question": "What is PM2 in Node.js?",
-    "answer": "PM2 is a production process manager for Node.js applications. It allows keeping applications alive forever, reloading them without downtime, scaling them to multiple cores in cluster mode, and managing logs easily."
+    "answer": "PM2 is a production process manager for Node.js applications. It allows keeping applications alive forever, reloading them without downtime, scaling them to multiple cores in cluster mode, and managing logs easily.",
+    "id": "kb_61"
   },
   {
     "category": "backend",
     "question": "What is dependency injection?",
-    "answer": "Dependency Injection (DI) is a design pattern in which an object or function receives other objects or functions that it depends on. It promotes loose coupling, modularity, and easier testing by passing dependencies instead of hardcoding them inside components."
+    "answer": "Dependency Injection (DI) is a design pattern in which an object or function receives other objects or functions that it depends on. It promotes loose coupling, modularity, and easier testing by passing dependencies instead of hardcoding them inside components.",
+    "id": "kb_62"
   },
   {
     "category": "backend",
     "question": "Explain MVC architecture.",
-    "answer": "Model-View-Controller (MVC) is a design pattern that separates an application into three main components: Model (handles data and business logic), View (presents data to the user), and Controller (handles user input and coordinates between Model and View)."
+    "answer": "Model-View-Controller (MVC) is a design pattern that separates an application into three main components: Model (handles data and business logic), View (presents data to the user), and Controller (handles user input and coordinates between Model and View).",
+    "id": "kb_63"
   },
   {
     "category": "backend",
     "question": "What is connection pooling?",
-    "answer": "Connection pooling is a cache of database connections maintained so that connections can be reused when future requests to the database are required. This reduces connection establishment latency and resources on the database server."
+    "answer": "Connection pooling is a cache of database connections maintained so that connections can be reused when future requests to the database are required. This reduces connection establishment latency and resources on the database server.",
+    "id": "kb_64"
   },
   {
     "category": "backend",
     "question": "What is an API Gateway?",
-    "answer": "An API Gateway is a server that acts as an entry point for all API requests. It routes requests, aggregates responses, performs authentication, enforces rate limiting, and monitors metrics across various microservices."
+    "answer": "An API Gateway is a server that acts as an entry point for all API requests. It routes requests, aggregates responses, performs authentication, enforces rate limiting, and monitors metrics across various microservices.",
+    "id": "kb_65"
   },
   {
     "category": "backend",
     "question": "What is serverless architecture?",
-    "answer": "Serverless architecture is a cloud-computing execution model where the cloud provider runs the server and dynamically manages the allocation of machine resources. Developers write functions (FaaS) that trigger on events and only pay for the execution time."
+    "answer": "Serverless architecture is a cloud-computing execution model where the cloud provider runs the server and dynamically manages the allocation of machine resources. Developers write functions (FaaS) that trigger on events and only pay for the execution time.",
+    "id": "kb_66"
   },
   {
     "category": "backend",
     "question": "What are environment variables?",
-    "answer": "Environment variables are dynamic values stored outside the application code in the operating system environment. They are used to manage environment-specific configurations (like database credentials, API keys, and port numbers) securely."
+    "answer": "Environment variables are dynamic values stored outside the application code in the operating system environment. They are used to manage environment-specific configurations (like database credentials, API keys, and port numbers) securely.",
+    "id": "kb_67"
   },
   {
     "category": "backend",
     "question": "How do you hash passwords safely?",
-    "answer": "Passwords should be hashed using a slow, secure hashing algorithm such as bcrypt or Argon2 with a random salt value. This prevents rainbow table and brute-force attacks."
+    "answer": "Passwords should be hashed using a slow, secure hashing algorithm such as bcrypt or Argon2 with a random salt value. This prevents rainbow table and brute-force attacks.",
+    "id": "kb_68"
   },
   {
     "category": "backend",
     "question": "What is rate limiting?",
-    "answer": "Rate limiting is a technique used to control the rate of traffic sent or received by a network interface or server. It prevents abuse, denial-of-service (DoS) attacks, and brute-force attempts by restricting the number of requests a user can make in a given timeframe."
+    "answer": "Rate limiting is a technique used to control the rate of traffic sent or received by a network interface or server. It prevents abuse, denial-of-service (DoS) attacks, and brute-force attempts by restricting the number of requests a user can make in a given timeframe.",
+    "id": "kb_69"
   },
   {
     "category": "backend",
     "question": "What is WebSockets?",
-    "answer": "WebSockets is a computer communication protocol providing full-duplex communication channels over a single TCP connection, allowing real-time, bi-directional data flow between a client and server."
+    "answer": "WebSockets is a computer communication protocol providing full-duplex communication channels over a single TCP connection, allowing real-time, bi-directional data flow between a client and server.",
+    "id": "kb_70"
   },
   {
     "category": "mern",
     "question": "What does MERN stand for?",
-    "answer": "MERN stands for MongoDB (database), Express.js (backend web framework), React (frontend library), and Node.js (backend runtime). Together, they form a full-stack JavaScript development ecosystem."
+    "answer": "MERN stands for MongoDB (database), Express.js (backend web framework), React (frontend library), and Node.js (backend runtime). Together, they form a full-stack JavaScript development ecosystem.",
+    "id": "kb_71"
   },
   {
     "category": "mern",
     "question": "How does React connect with Node.js?",
-    "answer": "React (frontend) connects to Node.js (backend) by making asynchronous HTTP requests (using `fetch` or libraries like `axios`) to REST API endpoints exposed by the Node.js Express server."
+    "answer": "React (frontend) connects to Node.js (backend) by making asynchronous HTTP requests (using `fetch` or libraries like `axios`) to REST API endpoints exposed by the Node.js Express server.",
+    "id": "kb_72"
   },
   {
     "category": "mern",
     "question": "What is mongoose in MERN?",
-    "answer": "Mongoose is an Object Data Modeling (ODM) library for MongoDB and Node.js. It provides a schema-based solution to model application data, handles validation, and manages relationships between documents."
+    "answer": "Mongoose is an Object Data Modeling (ODM) library for MongoDB and Node.js. It provides a schema-based solution to model application data, handles validation, and manages relationships between documents.",
+    "id": "kb_73"
   },
   {
     "category": "mern",
     "question": "What is virtual DOM in React?",
-    "answer": "The Virtual DOM is a programming concept where an ideal, or 'virtual', representation of a UI is kept in memory and synced with the 'real' DOM by a library such as ReactDOM (a process called reconciliation). This improves performance by minimizing direct DOM manipulation."
+    "answer": "The Virtual DOM is a programming concept where an ideal, or 'virtual', representation of a UI is kept in memory and synced with the 'real' DOM by a library such as ReactDOM (a process called reconciliation). This improves performance by minimizing direct DOM manipulation.",
+    "id": "kb_74"
   },
   {
     "category": "mern",
     "question": "How do you handle state management in React?",
-    "answer": "State management can be handled locally inside components using the `useState` hook, shared across components using the React Context API, or managed globally using state management libraries like Redux, Zustand, or Recoil."
+    "answer": "State management can be handled locally inside components using the `useState` hook, shared across components using the React Context API, or managed globally using state management libraries like Redux, Zustand, or Recoil.",
+    "id": "kb_75"
   },
   {
     "category": "mern",
     "question": "What is the difference between document and collection in MongoDB?",
-    "answer": "A collection is a grouping of MongoDB documents, analogous to a table in a relational database. A document is an individual record within a collection, stored in a BSON (binary JSON) format containing key-value pairs."
+    "answer": "A collection is a grouping of MongoDB documents, analogous to a table in a relational database. A document is an individual record within a collection, stored in a BSON (binary JSON) format containing key-value pairs.",
+    "id": "kb_76"
   },
   {
     "category": "mern",
     "question": "What is React Router?",
-    "answer": "React Router is a standard routing library for React applications. It enables navigation among views of various components in a React Application, updates the browser URL, and keeps the UI in sync with the URL."
+    "answer": "React Router is a standard routing library for React applications. It enables navigation among views of various components in a React Application, updates the browser URL, and keeps the UI in sync with the URL.",
+    "id": "kb_77"
   },
   {
     "category": "mern",
     "question": "What are React Hooks?",
-    "answer": "React Hooks are built-in functions introduced in React 16.8 that allow functional components to use state, lifecycle methods, and other React features without writing class components. Examples include `useState`, `useEffect`, and `useContext`."
+    "answer": "React Hooks are built-in functions introduced in React 16.8 that allow functional components to use state, lifecycle methods, and other React features without writing class components. Examples include `useState`, `useEffect`, and `useContext`.",
+    "id": "kb_78"
   },
   {
     "category": "mern",
     "question": "Explain useEffect hook lifecycle stages.",
-    "answer": "The `useEffect` hook runs after the component renders. If the dependency array is empty `[]`, it acts like `componentDidMount` (runs once). If it has dependencies, it runs whenever those values change. Returning a function from `useEffect` acts as `componentWillUnmount` (cleanup)."
+    "answer": "The `useEffect` hook runs after the component renders. If the dependency array is empty `[]`, it acts like `componentDidMount` (runs once). If it has dependencies, it runs whenever those values change. Returning a function from `useEffect` acts as `componentWillUnmount` (cleanup).",
+    "id": "kb_79"
   },
   {
     "category": "mern",
     "question": "What are MongoDB aggregation pipelines?",
-    "answer": "An aggregation pipeline consists of one or more stages that process documents (e.g., filtering, grouping, sorting, projecting). Documents pass through the stages in sequence to output aggregated results, which is highly efficient."
+    "answer": "An aggregation pipeline consists of one or more stages that process documents (e.g., filtering, grouping, sorting, projecting). Documents pass through the stages in sequence to output aggregated results, which is highly efficient.",
+    "id": "kb_80"
   },
   {
     "category": "mern",
     "question": "What is a Single Page Application (SPA)?",
-    "answer": "An SPA is a web application that loads a single HTML page and dynamically updates that page as the user interacts with the app. React achieves this by intercepting browser navigation and re-rendering parts of the page without full reloads."
+    "answer": "An SPA is a web application that loads a single HTML page and dynamically updates that page as the user interacts with the app. React achieves this by intercepting browser navigation and re-rendering parts of the page without full reloads.",
+    "id": "kb_81"
   },
   {
     "category": "mern",
     "question": "What is the difference between props and state in React?",
-    "answer": "Props are read-only properties passed from parent to child components to configure them. State is a private, mutable data structure managed within a component that can trigger re-renders when updated."
+    "answer": "Props are read-only properties passed from parent to child components to configure them. State is a private, mutable data structure managed within a component that can trigger re-renders when updated.",
+    "id": "kb_82"
   },
   {
     "category": "mern",
     "question": "What is an index in MongoDB?",
-    "answer": "Indexes are special data structures that store a small portion of the collection's data set in an easy-to-traverse form. They improve database query execution speed by avoiding scanning every document in a collection."
+    "answer": "Indexes are special data structures that store a small portion of the collection's data set in an easy-to-traverse form. They improve database query execution speed by avoiding scanning every document in a collection.",
+    "id": "kb_83"
   },
   {
     "category": "mern",
     "question": "Explain CORS in MERN context.",
-    "answer": "In MERN, React runs on one port (e.g., 5173) and Node.js on another (e.g., 5000). The Node.js Express backend must enable CORS (usually using the `cors` npm package) to allow React to communicate with it across different ports."
+    "answer": "In MERN, React runs on one port (e.g., 5173) and Node.js on another (e.g., 5000). The Node.js Express backend must enable CORS (usually using the `cors` npm package) to allow React to communicate with it across different ports.",
+    "id": "kb_84"
   },
   {
     "category": "mern",
     "question": "What are React keys used for?",
-    "answer": "Keys help React identify which items in a list have changed, been added, or been removed. They give elements a stable identity, ensuring React reuses existing DOM elements efficiently during lists rendering."
+    "answer": "Keys help React identify which items in a list have changed, been added, or been removed. They give elements a stable identity, ensuring React reuses existing DOM elements efficiently during lists rendering.",
+    "id": "kb_85"
   },
   {
     "category": "mern",
     "question": "How do you handle files upload in MERN?",
-    "answer": "File uploads are handled by sending files via multipart/form-data from React, capturing them in Express using middleware like Multer, and storing them in the local file system or cloud storage (e.g., AWS S3, Cloudinary)."
+    "answer": "File uploads are handled by sending files via multipart/form-data from React, capturing them in Express using middleware like Multer, and storing them in the local file system or cloud storage (e.g., AWS S3, Cloudinary).",
+    "id": "kb_86"
   },
   {
     "category": "mern",
     "question": "What is React.memo?",
-    "answer": "React.memo is a higher-order component that performance-optimizes functional components by memoizing the result. React skips rendering the component if its props have not changed."
+    "answer": "React.memo is a higher-order component that performance-optimizes functional components by memoizing the result. React skips rendering the component if its props have not changed.",
+    "id": "kb_87"
   },
   {
     "category": "mern",
     "question": "What is the purpose of package.json?",
-    "answer": "The `package.json` file is the heart of a Node.js project. It records important metadata, script configurations, and list of direct and development dependencies required to build and run the application."
+    "answer": "The `package.json` file is the heart of a Node.js project. It records important metadata, script configurations, and list of direct and development dependencies required to build and run the application.",
+    "id": "kb_88"
   },
   {
     "category": "mern",
     "question": "What is the use of nodemon?",
-    "answer": "Nodemon is a tool that helps develop Node.js based applications by automatically restarting the node application when file changes in the directory are detected."
+    "answer": "Nodemon is a tool that helps develop Node.js based applications by automatically restarting the node application when file changes in the directory are detected.",
+    "id": "kb_89"
   },
   {
     "category": "mern",
     "question": "How do you secure a MERN stack application?",
-    "answer": "Securing a MERN app involves hashing passwords, using JWT with HTTP-only cookies, setting security headers via Helmet, validating inputs, avoiding NoSQL injection by sanitizing queries, and implementing rate limits."
+    "answer": "Securing a MERN app involves hashing passwords, using JWT with HTTP-only cookies, setting security headers via Helmet, validating inputs, avoiding NoSQL injection by sanitizing queries, and implementing rate limits.",
+    "id": "kb_90"
   },
   {
     "category": "career",
     "question": "How do I become a Python developer?",
-    "answer": "Start by mastering Python syntax, basic data structures (lists, dicts, sets), and Object-Oriented Programming (OOP). Then, specialize in a track: Web Development (FastAPI/Django), Data Science (Pandas/NumPy), or Automation. Build projects, push to GitHub, and learn Git."
+    "answer": "Start by mastering Python syntax, basic data structures (lists, dicts, sets), and Object-Oriented Programming (OOP). Then, specialize in a track: Web Development (FastAPI/Django), Data Science (Pandas/NumPy), or Automation. Build projects, push to GitHub, and learn Git.",
+    "id": "kb_91"
   },
   {
     "category": "career",
     "question": "How can I become a Python backend developer in three months?",
-    "answer": "Month 1: Learn Python core, OOP, and data structures. Month 2: Study SQL/NoSQL databases, learn HTTP/REST APIs, and pick up a framework like FastAPI. Month 3: Understand Git, basic deployment, authentication, and build 2 complete full-featured APIs. Dedicate 15-20 hours per week."
+    "answer": "Month 1: Learn Python core, OOP, and data structures. Month 2: Study SQL/NoSQL databases, learn HTTP/REST APIs, and pick up a framework like FastAPI. Month 3: Understand Git, basic deployment, authentication, and build 2 complete full-featured APIs. Dedicate 15-20 hours per week.",
+    "id": "kb_92"
   },
   {
     "category": "career",
     "question": "What projects should a beginner developer build?",
-    "answer": "Beginners should build a Todo App (teaches CRUD operations), a Weather Dashboard (teaches API integration), a Personal Portfolio (teaches HTML/CSS/Layouts), and a URL Shortener (teaches database schema design and URL routing)."
+    "answer": "Beginners should build a Todo App (teaches CRUD operations), a Weather Dashboard (teaches API integration), a Personal Portfolio (teaches HTML/CSS/Layouts), and a URL Shortener (teaches database schema design and URL routing).",
+    "id": "kb_93"
   },
   {
     "category": "career",
     "question": "How do I start freelancing as a developer?",
-    "answer": "Build a strong portfolio of 3-4 high-quality projects. Start on platforms like Upwork or Fiverr, bid on small tasks to get initial reviews, set competitive starter rates, communicate clearly, and write personalized proposals rather than generic templates."
+    "answer": "Build a strong portfolio of 3-4 high-quality projects. Start on platforms like Upwork or Fiverr, bid on small tasks to get initial reviews, set competitive starter rates, communicate clearly, and write personalized proposals rather than generic templates.",
+    "id": "kb_94"
   },
   {
     "category": "career",
     "question": "What is the difference between a Junior and Senior developer?",
-    "answer": "Junior developers focus on writing functional code for assigned tasks. Senior developers design system architectures, prioritize long-term maintainability, mentor others, translate business requirements into technical roadmaps, and manage technical debt."
+    "answer": "Junior developers focus on writing functional code for assigned tasks. Senior developers design system architectures, prioritize long-term maintainability, mentor others, translate business requirements into technical roadmaps, and manage technical debt.",
+    "id": "kb_95"
   },
   {
     "category": "career",
     "question": "Is a computer science degree required to get a developer job?",
-    "answer": "No, a degree is not strictly required. Many successful developers are self-taught or bootcamp graduates. Companies prioritize problem-solving skills, coding ability, portfolio projects, and work ethic over formal degrees."
+    "answer": "No, a degree is not strictly required. Many successful developers are self-taught or bootcamp graduates. Companies prioritize problem-solving skills, coding ability, portfolio projects, and work ethic over formal degrees.",
+    "id": "kb_96"
   },
   {
     "category": "career",
     "question": "How should I prepare for a coding interview?",
-    "answer": "Focus on three pillars: Data Structures & Algorithms (solve LeetCode problems, understand Big O), System Design (for backend/senior roles), and behavioral preparation (use the STAR method to describe past technical challenges)."
+    "answer": "Focus on three pillars: Data Structures & Algorithms (solve LeetCode problems, understand Big O), System Design (for backend/senior roles), and behavioral preparation (use the STAR method to describe past technical challenges).",
+    "id": "kb_97"
   },
   {
     "category": "career",
     "question": "How do I choose between frontend and backend?",
-    "answer": "Choose frontend if you enjoy visual design, user interfaces, dynamic animations, and immediate visual feedback. Choose backend if you enjoy system architecture, database design, writing APIs, business logic, and solving data processing problems."
+    "answer": "Choose frontend if you enjoy visual design, user interfaces, dynamic animations, and immediate visual feedback. Choose backend if you enjoy system architecture, database design, writing APIs, business logic, and solving data processing problems.",
+    "id": "kb_98"
   },
   {
     "category": "career",
     "question": "How do I build a good developer resume?",
-    "answer": "Keep it to one page. Highlight your technical skills, list your major projects with GitHub links and brief descriptions, emphasize impact using action verbs and metrics (e.g., 'Optimized database queries, reducing response times by 30%'), and list work experience."
+    "answer": "Keep it to one page. Highlight your technical skills, list your major projects with GitHub links and brief descriptions, emphasize impact using action verbs and metrics (e.g., 'Optimized database queries, reducing response times by 30%'), and list work experience.",
+    "id": "kb_99"
   },
   {
     "category": "career",
     "question": "How do I network with other developers?",
-    "answer": "Attend local developer meetups or conferences, contribute to open-source projects on GitHub, participate in developer communities on Discord/Reddit, and share your learning journey publicly on LinkedIn or X (Twitter)."
+    "answer": "Attend local developer meetups or conferences, contribute to open-source projects on GitHub, participate in developer communities on Discord/Reddit, and share your learning journey publicly on LinkedIn or X (Twitter).",
+    "id": "kb_100"
   },
   {
     "category": "interview",
     "question": "How should I prepare for a backend interview?",
-    "answer": "Study REST API design principles, database indexing and query optimization, authentication protocols (JWT, OAuth), concurrency models, caching (Redis), system design concepts (scaling, load balancers), and common coding patterns."
+    "answer": "Study REST API design principles, database indexing and query optimization, authentication protocols (JWT, OAuth), concurrency models, caching (Redis), system design concepts (scaling, load balancers), and common coding patterns.",
+    "id": "kb_101"
   },
   {
     "category": "interview",
     "question": "What is the difference between SQL JOIN and UNION?",
-    "answer": "A JOIN combines columns from different tables based on a related column between them (horizontal combination). A UNION combines the result-set of two or more SELECT queries into a single column result-set (vertical combination), requiring identical columns and data types."
+    "answer": "A JOIN combines columns from different tables based on a related column between them (horizontal combination). A UNION combines the result-set of two or more SELECT queries into a single column result-set (vertical combination), requiring identical columns and data types.",
+    "id": "kb_102"
   },
   {
     "category": "interview",
     "question": "What is Big O notation?",
-    "answer": "Big O notation is a mathematical notation used to describe the limiting behavior of an algorithm in terms of time complexity (execution time) or space complexity (memory usage) relative to the size of the input data set (n)."
+    "answer": "Big O notation is a mathematical notation used to describe the limiting behavior of an algorithm in terms of time complexity (execution time) or space complexity (memory usage) relative to the size of the input data set (n).",
+    "id": "kb_103"
   },
   {
     "category": "interview",
     "question": "Explain the difference between authentication and authorization.",
-    "answer": "Authentication is the process of verifying who a user is (e.g., checking username and password). Authorization is the process of verifying what resources or actions the authenticated user is allowed to access."
+    "answer": "Authentication is the process of verifying who a user is (e.g., checking username and password). Authorization is the process of verifying what resources or actions the authenticated user is allowed to access.",
+    "id": "kb_104"
   },
   {
     "category": "interview",
     "question": "What are ACID properties in databases?",
-    "answer": "ACID stands for Atomicity (all operations succeed or all fail), Consistency (database transitions from one valid state to another), Isolation (concurrent transactions execute independently), and Durability (committed data survives system failures)."
+    "answer": "ACID stands for Atomicity (all operations succeed or all fail), Consistency (database transitions from one valid state to another), Isolation (concurrent transactions execute independently), and Durability (committed data survives system failures).",
+    "id": "kb_105"
   },
   {
     "category": "interview",
     "question": "What is a memory leak and how do you prevent it?",
-    "answer": "A memory leak occurs when a program allocates memory but fails to release it back to the operating system when no longer needed. Prevent it by clearing timers, closing open files/sockets, and avoiding global variables referencing unused large data objects."
+    "answer": "A memory leak occurs when a program allocates memory but fails to release it back to the operating system when no longer needed. Prevent it by clearing timers, closing open files/sockets, and avoiding global variables referencing unused large data objects.",
+    "id": "kb_106"
   },
   {
     "category": "interview",
     "question": "What is the difference between GET and POST requests?",
-    "answer": "GET requests retrieve data from a server, are idempotent, append parameters to the URL query string, and are cached. POST requests submit data to a server to create/update a resource, are not idempotent, send data in the request body, and are not cached."
+    "answer": "GET requests retrieve data from a server, are idempotent, append parameters to the URL query string, and are cached. POST requests submit data to a server to create/update a resource, are not idempotent, send data in the request body, and are not cached.",
+    "id": "kb_107"
   },
   {
     "category": "interview",
     "question": "What is HTTP status code 401 vs 403?",
-    "answer": "401 Unauthorized means the request lacks valid authentication credentials. 403 Forbidden means the server understands the user's identity but the authenticated user does not have permission to access the resource."
+    "answer": "401 Unauthorized means the request lacks valid authentication credentials. 403 Forbidden means the server understands the user's identity but the authenticated user does not have permission to access the resource.",
+    "id": "kb_108"
   },
   {
     "category": "interview",
     "question": "What is a dead lock in databases or operating systems?",
-    "answer": "A deadlock is a situation where two or more processes are unable to proceed because each is waiting for the other to release resources, creating a circular dependency block."
+    "answer": "A deadlock is a situation where two or more processes are unable to proceed because each is waiting for the other to release resources, creating a circular dependency block.",
+    "id": "kb_109"
   },
   {
     "category": "interview",
     "question": "How do you optimize a slow database query?",
-    "answer": "First, analyze the query plan (e.g., EXPLAIN in Postgres/MySQL). Add indexes on columns used in WHERE, JOIN, or ORDER BY clauses. Avoid wildcards (`SELECT *`), normalize or denormalize tables where appropriate, and implement caching for frequent queries."
+    "answer": "First, analyze the query plan (e.g., EXPLAIN in Postgres/MySQL). Add indexes on columns used in WHERE, JOIN, or ORDER BY clauses. Avoid wildcards (`SELECT *`), normalize or denormalize tables where appropriate, and implement caching for frequent queries.",
+    "id": "kb_110"
+  },
+  {
+    "id": "kb_111",
+    "category": "python",
+    "question": "What is HTML ?",
+    "answer": "Hyper Text Markup Language"
+  },
+  {
+    "id": "kb_112",
+    "category": "python",
+    "question": "Define Operating System  OS",
+    "answer": "An OS stands for Operating System. It is the main software that manages all of your device's hardware and other applications. It acts as a bridge between you and your device, handling processing, memory, and files so your apps run smoothly."
   }
 ]

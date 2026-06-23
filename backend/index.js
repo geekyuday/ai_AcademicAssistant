@@ -19,6 +19,28 @@ const JWT_SECRET = process.env.JWT_SECRET || 'codementor_secret_key_123';
 const ML_SERVICE_URL = process.env.ML_SERVICE_URL || 'http://localhost:8000';
 const VAPI_API_KEY = process.env.VAPI_API_KEY || 'vapi_mock_key';
 
+function mapVapiStatus(status, endedReason) {
+  let displayStatus = status || 'Requested';
+  if (displayStatus === 'ended') {
+    const reason = endedReason || '';
+    if (reason === 'customer-busy') return 'Busy';
+    else if (reason === 'no-answer') return 'No answer';
+    else if (reason.includes('failed') || reason.includes('error')) return 'Failed';
+    else return 'Completed';
+  } else if (displayStatus === 'ringing') {
+    return 'Ringing';
+  } else if (displayStatus === 'queued') {
+    return 'Queued';
+  } else if (displayStatus === 'failed') {
+    return 'Failed';
+  } else if (displayStatus === 'busy') {
+    return 'Busy';
+  } else if (displayStatus === 'no-answer') {
+    return 'No answer';
+  }
+  return displayStatus.charAt(0).toUpperCase() + displayStatus.slice(1);
+}
+
 // Rate Limiter
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -143,9 +165,9 @@ app.post('/api/calls/outbound', async (req, res) => {
     let providerCallId = `vapi_call_${Date.now()}`;
     let status = 'Queued';
     try {
-      const response = await axios.post('https://api.vapi.ai/call/phone', {
-        phoneNumberId: process.env.VAPI_PHONE_NUMBER_ID || 'mock-phone-id',
-        assistantId: process.env.VAPI_ASSISTANT_ID || 'mock-assistant-id',
+      const response = await axios.post('https://api.vapi.ai/call', {
+        phoneNumberId: process.env.VAPI_PHONE_NUMBER_ID,
+        assistantId: process.env.VAPI_ASSISTANT_ID,
         customer: { number: phoneNumber, name: name },
         assistantOverrides: {
           variableValues: {
@@ -160,7 +182,10 @@ app.post('/api/calls/outbound', async (req, res) => {
       providerCallId = response.data.id;
       status = 'Ringing';
     } catch (vapiErr) {
-      // Gracefully fall back to Mock if Vapi credentials aren't active/provided
+      // Print detailed API error response to help debug phone ID or authentication errors
+      if (vapiErr.response) {
+        console.error('Vapi API Error Response:', JSON.stringify(vapiErr.response.data, null, 2));
+      }
       console.log('Falling back to Vapi simulation. Error code:', vapiErr.message);
     }
 
@@ -180,8 +205,83 @@ app.post('/api/calls/outbound', async (req, res) => {
 
 app.get('/api/calls', authenticateToken, requireRole(['admin', 'reviewer', 'support_agent']), async (req, res) => {
   try {
-    const calls = await Call.find().populate('callRequestId').sort({ createdAt: -1 });
-    res.json(calls);
+    // 1. Fetch calls from Vapi if API key is active
+    let vapiCalls = [];
+    console.log('Fetching calls from Vapi... Key starting with:', VAPI_API_KEY ? VAPI_API_KEY.substring(0, 5) : 'none');
+    if (VAPI_API_KEY && VAPI_API_KEY !== 'vapi_mock_key') {
+      try {
+        const response = await axios.get('https://api.vapi.ai/call', {
+          headers: { Authorization: `Bearer ${VAPI_API_KEY}` }
+        });
+        vapiCalls = Array.isArray(response.data) ? response.data : [];
+        console.log('Successfully fetched calls from Vapi. Count:', vapiCalls.length);
+
+        // Sync Vapi call logs to local MongoDB
+        for (const vc of vapiCalls) {
+          if (!vc || !vc.id) continue;
+
+          let displayStatus = mapVapiStatus(vc.status, vc.endedReason);
+
+          let existingCall = await Call.findOne({ providerCallId: vc.id });
+          if (existingCall) {
+            let changed = false;
+            if (existingCall.status !== displayStatus) {
+              existingCall.status = displayStatus;
+              changed = true;
+            }
+            const durationSec = Math.round(vc.duration || 0);
+            if (existingCall.duration !== durationSec) {
+              existingCall.duration = durationSec;
+              changed = true;
+            }
+            if (vc.transcript && existingCall.transcript !== vc.transcript) {
+              existingCall.transcript = vc.transcript;
+              changed = true;
+            }
+            if (vc.analysis?.summary && existingCall.summary !== vc.analysis.summary) {
+              existingCall.summary = vc.analysis.summary;
+              changed = true;
+            }
+            if (changed) {
+              await existingCall.save();
+              if (existingCall.callRequestId) {
+                await CallRequest.findByIdAndUpdate(existingCall.callRequestId, { status: displayStatus });
+              }
+            }
+          } else {
+            // Create new CallRequest and Call locally to persist history
+            const newReq = await CallRequest.create({
+              name: vc.customer?.name || 'Vapi Platform Call',
+              phoneNumber: vc.customer?.number || 'N/A',
+              consentGiven: true,
+              topic: vc.assistant?.name || 'Vapi Voice Assistant',
+              status: displayStatus,
+              createdAt: vc.createdAt ? new Date(vc.createdAt) : new Date()
+            });
+
+            await Call.create({
+              callRequestId: newReq._id,
+              providerCallId: vc.id,
+              direction: vc.type || 'outbound',
+              status: displayStatus,
+              duration: Math.round(vc.duration || 0),
+              transcript: vc.transcript || 'No transcript available.',
+              summary: vc.analysis?.summary || 'No summary available.',
+              createdAt: vc.createdAt ? new Date(vc.createdAt) : new Date()
+            });
+          }
+        }
+      } catch (err) {
+        console.error('Failed to fetch call logs from Vapi API:', err.message);
+        if (err.response) {
+          console.error('Vapi API Error Details:', JSON.stringify(err.response.data, null, 2));
+        }
+      }
+    }
+
+    // 2. Retrieve all local calls (now fully synced with Vapi)
+    const localCalls = await Call.find().populate('callRequestId').sort({ createdAt: -1 });
+    res.json(localCalls);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -189,9 +289,49 @@ app.get('/api/calls', authenticateToken, requireRole(['admin', 'reviewer', 'supp
 
 app.get('/api/calls/:id', authenticateToken, requireRole(['admin', 'reviewer', 'support_agent']), async (req, res) => {
   try {
-    const call = await Call.findById(req.params.id).populate('callRequestId');
+    let call = await Call.findById(req.params.id).populate('callRequestId');
+    let events = [];
+    if (call) {
+      events = await CallEvent.find({ callId: call._id });
+    } else {
+      // Try searching Vapi by ID
+      if (VAPI_API_KEY && VAPI_API_KEY !== 'vapi_mock_key') {
+        try {
+          const response = await axios.get(`https://api.vapi.ai/call/${req.params.id}`, {
+            headers: { Authorization: `Bearer ${VAPI_API_KEY}` }
+          });
+          const vc = response.data;
+          if (vc && vc.id) {
+            let displayStatus = mapVapiStatus(vc.status, vc.endedReason);
+
+            const newReq = await CallRequest.create({
+              name: vc.customer?.name || 'Vapi Platform Call',
+              phoneNumber: vc.customer?.number || 'N/A',
+              consentGiven: true,
+              topic: vc.assistant?.name || 'Vapi Voice Assistant',
+              status: displayStatus,
+              createdAt: vc.createdAt ? new Date(vc.createdAt) : new Date()
+            });
+
+            call = await Call.create({
+              callRequestId: newReq._id,
+              providerCallId: vc.id,
+              direction: vc.type || 'outbound',
+              status: displayStatus,
+              duration: Math.round(vc.duration || 0),
+              transcript: vc.transcript || 'No transcript available.',
+              summary: vc.analysis?.summary || 'No summary available.',
+              createdAt: vc.createdAt ? new Date(vc.createdAt) : new Date()
+            });
+            call = await Call.findById(call._id).populate('callRequestId');
+          }
+        } catch (err) {
+          console.error('Failed to fetch single call from Vapi:', err.message);
+        }
+      }
+    }
+
     if (!call) return res.status(404).json({ error: 'Call not found' });
-    const events = await CallEvent.find({ callId: call._id });
     res.json({ call, events });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -335,9 +475,12 @@ app.post('/api/knowledge/reindex', authenticateToken, requireRole(['admin']), as
 app.get('/api/analytics/overview', authenticateToken, requireRole(['admin']), async (req, res) => {
   try {
     const totalCalls = await Call.countDocuments();
-    const successfulCalls = await Call.countDocuments({ status: 'Completed' });
-    const failedCalls = await Call.countDocuments({ status: { $in: ['Failed', 'No answer', 'Busy'] } });
+    const successfulCalls = await Call.countDocuments({ status: { $in: ['Completed', 'completed', 'ended'] } });
+    const failedCalls = await Call.countDocuments({ 
+      status: { $in: ['Failed', 'No answer', 'Busy', 'failed', 'no-answer', 'busy', 'Busy', 'No Answer'] } 
+    });
     const averageDuration = await Call.aggregate([
+      { $match: { duration: { $exists: true, $ne: null } } },
       { $group: { _id: null, avgDur: { $avg: "$duration" } } }
     ]);
     const totalChats = await Conversation.countDocuments({ channel: 'chat' });
